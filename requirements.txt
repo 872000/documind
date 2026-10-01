@@ -1,0 +1,7 @@
+# DocuMind dependencies — everything runs offline, no API keys.
+# The "AI" is real algorithms implemented from scratch in this repo
+# (TextRank + PageRank, TF-IDF cosine retrieval); these are utilities only.
+pypdf==5.4.0        # PDF text extraction
+numpy==1.26.4       # TF-IDF vector math (cosine similarity)
+matplotlib==3.6.3   # key-phrase charts in HTML reports
+pytest==9.1.1       # test suite

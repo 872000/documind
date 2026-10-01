@@ -1,0 +1,137 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2789 >>
+stream
+BT
+/F1 11 Tf 1 0 0 1 72 720.0 Tm (Edge Computing for Industrial IoT: A Practitioner's Whitepaper) Tj
+/F2 14 Tf 1 0 0 1 72 705.0 Tm (Abstract) Tj
+/F1 11 Tf 1 0 0 1 72 681.0 Tm (Factory floors generate terabytes of sensor data every day, yet sending all of) Tj
+/F1 11 Tf 1 0 0 1 72 666.0 Tm (it to the cloud introduces latency, bandwidth costs, and privacy risk. This) Tj
+/F1 11 Tf 1 0 0 1 72 651.0 Tm (whitepaper describes a practical edge computing architecture for industrial) Tj
+/F1 11 Tf 1 0 0 1 72 636.0 Tm (IoT deployments. Our reference deployment across three manufacturing plants) Tj
+/F1 11 Tf 1 0 0 1 72 621.0 Tm (cut inference latency from 420 milliseconds to 38 milliseconds, reduced) Tj
+/F1 11 Tf 1 0 0 1 72 606.0 Tm (uplink bandwidth by 91 percent, and kept all raw sensor data on site. The) Tj
+/F1 11 Tf 1 0 0 1 72 591.0 Tm (paper covers gateway selection, model compression, failover behavior, and a) Tj
+/F1 11 Tf 1 0 0 1 72 576.0 Tm (12-month total-cost comparison against a cloud-only design.) Tj
+/F2 14 Tf 1 0 0 1 72 561.0 Tm (1. Introduction) Tj
+/F1 11 Tf 1 0 0 1 72 537.0 Tm (Industrial IoT promises predictive maintenance, quality inspection, and energy) Tj
+/F1 11 Tf 1 0 0 1 72 522.0 Tm (optimization. In practice, the cloud round trip is the bottleneck. A vibration) Tj
+/F1 11 Tf 1 0 0 1 72 507.0 Tm (sensor sampling at 10 kHz produces roughly 2.4 GB per day per machine; a plant) Tj
+/F1 11 Tf 1 0 0 1 72 492.0 Tm (with 200 machines cannot economically stream that volume. Edge computing) Tj
+/F1 11 Tf 1 0 0 1 72 477.0 Tm (moves inference to ruggedized gateways installed on the factory floor, so) Tj
+/F1 11 Tf 1 0 0 1 72 462.0 Tm (decisions happen where the data is born. The latency target for edge) Tj
+/F1 11 Tf 1 0 0 1 72 447.0 Tm (inference in our deployment is under 50 milliseconds end to end, measured) Tj
+/F1 11 Tf 1 0 0 1 72 432.0 Tm (from sensor sample to actuator command. Anything slower risks missing the) Tj
+/F1 11 Tf 1 0 0 1 72 417.0 Tm (control loop deadline on high-speed equipment.) Tj
+/F2 14 Tf 1 0 0 1 72 402.0 Tm (2. Reference Architecture) Tj
+/F1 11 Tf 1 0 0 1 72 378.0 Tm (Each production cell gets an edge gateway: an 8-core ARM unit with a neural) Tj
+/F1 11 Tf 1 0 0 1 72 363.0 Tm (accelerator, 16 GB of RAM, and dual Ethernet with 5G failover. Sensors publish) Tj
+/F1 11 Tf 1 0 0 1 72 348.0 Tm (over MQTT to the gateway, which runs a stream processor, a time-series) Tj
+/F1 11 Tf 1 0 0 1 72 333.0 Tm (database with 30-day retention, and containerized inference models. Only) Tj
+/F1 11 Tf 1 0 0 1 72 318.0 Tm (aggregates, alerts, and model telemetry are forwarded to the cloud. Gateways) Tj
+/F1 11 Tf 1 0 0 1 72 303.0 Tm (peer with each other over a dedicated VLAN, so if one gateway fails, its) Tj
+/F1 9 Tf 1 0 0 1 306 40 Tm (Page 1) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 2792 >>
+stream
+BT
+/F1 11 Tf 1 0 0 1 72 720.0 Tm (nearest neighbor absorbs the workload within 90 seconds. All traffic between) Tj
+/F1 11 Tf 1 0 0 1 72 705.0 Tm (gateways is mutually authenticated with rotating certificates.) Tj
+/F2 14 Tf 1 0 0 1 72 690.0 Tm (3. Model Compression) Tj
+/F1 11 Tf 1 0 0 1 72 666.0 Tm (Full-size vision models cannot fit on gateway hardware. We apply) Tj
+/F1 11 Tf 1 0 0 1 72 651.0 Tm (quantization-aware training followed by INT8 quantization, which shrinks our) Tj
+/F1 11 Tf 1 0 0 1 72 636.0 Tm (defect-detection model from 240 MB to 31 MB with a 0.4 point drop in F1) Tj
+/F1 11 Tf 1 0 0 1 72 621.0 Tm (score. Pruning removes a further 18 percent of weights with no measurable) Tj
+/F1 11 Tf 1 0 0 1 72 606.0 Tm (accuracy loss. Models are versioned in a registry and rolled out with) Tj
+/F1 11 Tf 1 0 0 1 72 591.0 Tm (canary deployments: 5 percent of traffic first, automatic rollback if the) Tj
+/F1 11 Tf 1 0 0 1 72 576.0 Tm (defect escape rate rises. Retraining happens in the cloud on labeled edge) Tj
+/F1 11 Tf 1 0 0 1 72 561.0 Tm (samples, then the compressed model is pushed back down.) Tj
+/F2 14 Tf 1 0 0 1 72 546.0 Tm (4. Latency Analysis) Tj
+/F1 11 Tf 1 0 0 1 72 522.0 Tm (We measured end-to-end latency across 1.2 million inference events. The) Tj
+/F1 11 Tf 1 0 0 1 72 507.0 Tm (median edge inference latency is 38 milliseconds, with a 99th percentile of) Tj
+/F1 11 Tf 1 0 0 1 72 492.0 Tm (61 milliseconds. The equivalent cloud path medians 420 milliseconds and) Tj
+/F1 11 Tf 1 0 0 1 72 477.0 Tm (spikes above 2 seconds during shift changes when the plant network is) Tj
+/F1 11 Tf 1 0 0 1 72 462.0 Tm (congested. The latency target for edge inference remains under 50) Tj
+/F1 11 Tf 1 0 0 1 72 447.0 Tm (milliseconds for the median case; the control team treats anything above 80) Tj
+/F1 11 Tf 1 0 0 1 72 432.0 Tm (milliseconds as a degraded state that pages the on-call engineer. Bandwidth) Tj
+/F1 11 Tf 1 0 0 1 72 417.0 Tm (savings are equally dramatic: per-gateway uplink traffic fell from 41 GB per) Tj
+/F1 11 Tf 1 0 0 1 72 402.0 Tm (day to 3.6 GB per day after moving feature extraction to the edge.) Tj
+/F2 14 Tf 1 0 0 1 72 387.0 Tm (5. Security Considerations) Tj
+/F1 11 Tf 1 0 0 1 72 363.0 Tm (Keeping raw data on site is a privacy win, but edge devices expand the) Tj
+/F1 11 Tf 1 0 0 1 72 348.0 Tm (attack surface. Each gateway boots from signed firmware, stores keys in a TPM) Tj
+/F1 11 Tf 1 0 0 1 72 333.0 Tm (2.0 module, and exposes no inbound ports except the MQTT broker on the plant) Tj
+/F1 11 Tf 1 0 0 1 72 318.0 Tm (VLAN. Security patches are staged: one gateway per cell updates first and is) Tj
+/F1 11 Tf 1 0 0 1 72 303.0 Tm (monitored for 24 hours before the fleet follows. Audit logs are hashed hourly) Tj
+/F1 9 Tf 1 0 0 1 306 40 Tm (Page 2) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 9 0 R /F2 10 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1906 >>
+stream
+BT
+/F1 11 Tf 1 0 0 1 72 720.0 Tm (and anchored to an immutable store. In twelve months of operation we recorded) Tj
+/F1 11 Tf 1 0 0 1 72 705.0 Tm (zero successful intrusions and contained two compromised vendor laptops at the) Tj
+/F1 11 Tf 1 0 0 1 72 690.0 Tm (VLAN boundary.) Tj
+/F2 14 Tf 1 0 0 1 72 675.0 Tm (6. Case Study: Stamping Plant) Tj
+/F1 11 Tf 1 0 0 1 72 651.0 Tm (A 400-press stamping plant deployed 46 gateways in Q2. Unplanned downtime) Tj
+/F1 11 Tf 1 0 0 1 72 636.0 Tm (fell 23 percent in the first two quarters as the vibration models caught) Tj
+/F1 11 Tf 1 0 0 1 72 621.0 Tm (bearing failures an average of 11 days before they would have caused a stop.) Tj
+/F1 11 Tf 1 0 0 1 72 606.0 Tm (False positives initially ran at 9 percent; retraining on misclassified) Tj
+/F1 11 Tf 1 0 0 1 72 591.0 Tm (samples brought them to 2.1 percent. The project paid for itself in 14) Tj
+/F1 11 Tf 1 0 0 1 72 576.0 Tm (months through avoided downtime alone, before counting the $180,000 annual) Tj
+/F1 11 Tf 1 0 0 1 72 561.0 Tm (bandwidth savings.) Tj
+/F2 14 Tf 1 0 0 1 72 546.0 Tm (7. Conclusion) Tj
+/F1 11 Tf 1 0 0 1 72 522.0 Tm (Edge computing is not a rejection of the cloud but a division of labor:) Tj
+/F1 11 Tf 1 0 0 1 72 507.0 Tm (train globally, infer locally. Start with one high-value cell, instrument) Tj
+/F1 11 Tf 1 0 0 1 72 492.0 Tm (everything, and expand only after the latency and accuracy numbers hold for) Tj
+/F1 11 Tf 1 0 0 1 72 477.0 Tm (a full quarter. The patterns in this paper ? MQTT ingestion, quantized) Tj
+/F1 11 Tf 1 0 0 1 72 462.0 Tm (models, peer failover, staged patching ? have now run in production for over) Tj
+/F1 11 Tf 1 0 0 1 72 447.0 Tm (a year across three plants. The next frontier is federated learning between) Tj
+/F1 11 Tf 1 0 0 1 72 432.0 Tm (gateways so plants can share model improvements without sharing raw data.) Tj
+/F1 9 Tf 1 0 0 1 306 40 Tm (Page 3) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+10 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000264 00000 n 
+0000003105 00000 n 
+0000003242 00000 n 
+0000006086 00000 n 
+0000006223 00000 n 
+0000008181 00000 n 
+0000008251 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+8327
+%%EOF
