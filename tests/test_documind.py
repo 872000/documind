@@ -181,3 +181,8 @@ def test_store_find_doc_ambiguous_raises(tmp_path):
     store.save(docs, [])
     with pytest.raises(ValueError, match="several documents"):
         store.load().find_doc("alpha")
+
+
+def test_summarize_nonpositive_n_sentences_returns_empty():
+    assert textrank.summarize(TINY_DOC, n_sentences=0) == []
+    assert textrank.summarize(TINY_DOC, n_sentences=-3) == []

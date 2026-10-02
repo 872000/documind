@@ -122,6 +122,7 @@ def rank_sentences(text):
 
 def summarize(text, n_sentences=3):
     """Return the n_sentences most important sentences, in original order."""
+    n_sentences = max(0, n_sentences)
     ranked = rank_sentences(text)
     if len(ranked) <= n_sentences:
         return [s for s, _ in ranked]
