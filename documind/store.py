@@ -28,6 +28,7 @@ class Store:
         return self.docs_path.is_file()
 
     def save(self, docs, chunks):
+        """Persist docs and chunks as JSON; repoints this store at them."""
         self.directory.mkdir(parents=True, exist_ok=True)
         self.docs_path.write_text(json.dumps(docs, indent=2), encoding="utf-8")
         self.chunks_path.write_text(json.dumps(chunks, indent=2), encoding="utf-8")
@@ -35,6 +36,7 @@ class Store:
         self.chunks = chunks
 
     def load(self):
+        """Load docs.json and chunks.json; raises FileNotFoundError when empty."""
         if not self.exists():
             raise FileNotFoundError(
                 f"No DocuMind store at {self.directory} — run "
