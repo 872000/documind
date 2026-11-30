@@ -24,6 +24,8 @@ def _is_content_word(token):
 
 def extract_keywords(text, top_n=10, max_phrase_len=3):
     """Return [(phrase, score), ...] for the top_n key phrases in text."""
+    if top_n <= 0:
+        return []
     tokens = [
         cleaned
         for w in _TOKEN.findall(text)

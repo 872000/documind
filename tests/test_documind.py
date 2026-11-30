@@ -82,6 +82,11 @@ def test_extract_keywords_empty_text():
     assert keywords.extract_keywords("", top_n=5) == []
 
 
+def test_extract_keywords_nonpositive_top_n_returns_empty():
+    assert keywords.extract_keywords(TINY_DOC, top_n=0) == []
+    assert keywords.extract_keywords(TINY_DOC, top_n=-1) == []
+
+
 # --- TF-IDF retrieval -------------------------------------------------------
 
 
