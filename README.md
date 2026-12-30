@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-17%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-20%20passing-brightgreen)
 
 ![DocuMind hero banner](docs/hero.png)
 
@@ -17,7 +17,7 @@ DocuMind ingests PDFs and Markdown/text files, then lets you **summarize** docum
 - **🔑 Key-phrase extraction** — frequency × position heuristics over 1–3 word phrases (YAKE-style intuition, zero dependencies).
 - **❓ Q&A with citations** — TF-IDF + cosine similarity retrieves the top chunks; answers are extracted spans quoted word-for-word, each labeled with its source file.
 - **📊 Self-contained HTML reports** — per-document summaries, key-phrase chips, Q&A examples, and an embedded matplotlib chart. One file, no CDN.
-- **🧪 Real test suite** — 17 pytest tests covering PageRank convergence, ranking quality, TF-IDF retrieval ordering, and PDF ingestion.
+- **🧪 Real test suite** — 20 pytest tests covering PageRank convergence, ranking quality, TF-IDF retrieval ordering, and PDF ingestion.
 
 ## 🛠 Tech stack
 
@@ -107,7 +107,7 @@ documind/
 │   ├── terms-of-service.md # fictional SaaS terms of service
 │   ├── product-manual.md   # smart-thermostat user manual
 │   └── sustainability-report.md
-├── tests/                  # 17 pytest tests
+├── tests/                  # 20 pytest tests
 ├── tools/                  # asset generators (PDF writer, chart, terminal screenshot)
 ├── docs/                   # hero.png, keyphrases.png, cli-demo.png
 ├── requirements.txt        # pinned, offline-friendly deps

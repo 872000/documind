@@ -123,6 +123,12 @@ def test_tfidf_query_unrelated_terms_scores_low():
     assert bread_score == pytest.approx(0.0, abs=1e-9)
 
 
+def test_tfidf_query_nonpositive_top_k_returns_empty():
+    index = tfidf.TfIdfIndex(_chunks())
+    assert index.query("quantum battery", top_k=0) == []
+    assert index.query("quantum battery", top_k=-1) == []
+
+
 def test_ask_returns_cited_verbatim_spans():
     answers = qa.ask("quantum battery charging", _chunks(), top_k=1)
     assert len(answers) == 1

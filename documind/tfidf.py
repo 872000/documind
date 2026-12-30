@@ -60,7 +60,7 @@ class TfIdfIndex:
 
     def query(self, text, top_k=3):
         """Return [(chunk, cosine_score), ...], best first."""
-        if not self.chunks:
+        if not self.chunks or top_k <= 0:
             return []
         query_vec = self._vectorize(text)
         scores = self.matrix @ query_vec
